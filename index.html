@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>على راسك</title>
+<meta name="claude:search" content="لعبة جماعية على موبايل واحد: تضيف أسامي اللاعبين، يتسحب اسم، يحط الموبايل على جبهته ويحاول يعرف الكلمة من تلميحات صحابه في 30 ثانية. Party guessing game like Heads Up, in Arabic.">
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Cairo:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;--bg:#1746b8;--card:#fff;--ink:#0d2257;--on:#fff;--hot:#ffc233;--bad:#c8402f;color-scheme:dark;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:inherit}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 15%,#3b82f6,var(--bg) 55%,#0b2471) fixed;color:var(--on);font:500 18px Cairo,Tahoma,sans-serif;text-align:center}
+main{max-width:640px;margin:auto;padding:20px 16px}
+h1,.big{font-family:Lalezar,Cairo,sans-serif;font-weight:400;margin:0;line-height:1.35}
+h1{font-size:72px;color:var(--hot);text-shadow:0 6px 0 var(--ink)}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;fill:#fff;opacity:.09;font-family:Lalezar,Cairo,sans-serif}
+.head{width:170px;max-width:60%}
+.big{font-size:clamp(56px,15vw,120px);overflow-wrap:anywhere}
+button,input{font:800 20px Cairo,Tahoma,sans-serif;border:0;border-radius:14px;padding:14px 18px}
+button{background:var(--hot);color:var(--ink);cursor:pointer;box-shadow:0 5px 0 #0008}
+button:active{transform:translateY(3px);box-shadow:0 2px 0 #0008}
+button.wide{width:100%;margin-top:14px;font-size:24px}
+button.plain{box-shadow:none;background:#ffffff1f;color:var(--on);border:2px solid var(--on)}
+button:disabled{opacity:.45}
+input{flex:1;min-width:0;background:var(--card);color:var(--ink)}
+.row{display:flex;gap:10px;margin-top:14px}
+.row>button.wide{margin:0}
+ul{list-style:none;padding:0;margin:14px 0}
+li{display:flex;align-items:center;justify-content:space-between;background:#0d225799;border-radius:14px;margin-bottom:8px;padding:10px 16px}
+li button{padding:2px 14px}
+.card{background:var(--card);color:var(--ink);border:6px solid var(--hot);border-radius:28px;padding:32px 12px;margin:14px 0;box-shadow:0 10px 0 #0006}
+.time{font:400 64px Lalezar,sans-serif;color:var(--hot)}
+</style>
+</head>
+<body>
+<svg id="bg" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" text-anchor="middle" aria-hidden="true">
+<g font-size="54"><text x="100" y="90" transform="rotate(-12 100 90)">كشري</text><text x="310" y="180" transform="rotate(10 310 180)">توك توك</text><text x="90" y="300" transform="rotate(8 90 300)">فانوس</text><text x="290" y="390" transform="rotate(-9 290 390)">جمل</text><text x="120" y="500" transform="rotate(-7 120 500)">ملوخية</text><text x="300" y="590" transform="rotate(12 300 590)">عريس</text><text x="110" y="700" transform="rotate(9 110 700)">بطيخ</text><text x="290" y="770" transform="rotate(-8 290 770)">الأهرامات</text></g></svg>
+<main id="app"></main>
+<script>
+const WORDS="كشري,ملوخية,محشي,فول وطعمية,كنافة,بطيخ,قصب,سحلب,فسيخ,توك توك,ميكروباص,مترو,فلوكة,عجلة,أسانسير,الأهرامات,برج القاهرة,خان الخليلي,كوبري,جنينة الحيوانات,شاطئ,دكتور أسنان,حلاق,سباك,مسحراتي,بواب,كمسري,عريس,مدرس,طباخ,فانوس,شبشب,ريموت,مروحة,غسالة,شاحن,نضارة,مفتاح,مخدة,طاولة زهر,دومينو,شيشة,كورة,بلياردو,أسد,قرد,جمل,بطة,فرخة,تمساح,ناموسة,فرح شعبي,امتحان,زحمة,قطع النور,العيدية,شم النسيم,رمضان,مصيف,ماتش الأهلي والزمالك,مكرونة بشاميل,رز بلبن,أم علي,بسبوسة,قطايف,لب,ترمس,بطاطا,درة مشوي,عصير مانجة,طرشي,كبدة,حواوشي,بليلة,قلعة صلاح الدين,أبو الهول,كورنيش,قهوة,سوق,فرن العيش,مدرسة,مستشفى,سينما,قطر,طيارة,مركب,موتوسيكل,إشارة مرور,ظابط مرور,مكوجي,جزار,ميكانيكي,نجار,كوافير,ممرضة,طيار,حرامي,ساحر,مهرج,تلاجة,بوتاجاز,تكييف,سخان,مكنسة,غطا الحلة,شنطة,شمسية,مراية,مقص,فرشة سنان,قلة,سبحة,طربوش,جلابية,فيل,زرافة,قطة,حمار,خروف,معزة,صرصار,ديك,قنفد,بطريق,أخطبوط,كنغر,دبدوب,طيارة ورق,بلي,استغماية,شطرنج,كوتشينة,تنس طاولة,حارس مرمى,ضربة جزاء,خطوبة,سبوع,عيد ميلاد,كحك العيد,مدفع الإفطار,نتيجة الثانوية,طابور,فاتورة الكهربا,النت فاصل".split(",");
+const app=document.getElementById("app");
+let players=[],queue=[],deck=[],cur="",word="",left=30,timer=null,ac=null;
+try{players=JSON.parse(localStorage.getItem("players"))||[]}catch(e){}
+const save=()=>{try{localStorage.setItem("players",JSON.stringify(players))}catch(e){}};
+const esc=s=>s.replace(/[&<>"]/g,c=>"&#"+c.charCodeAt(0)+";");
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const draw=()=>{if(!deck.length)deck=shuffle(WORDS);return deck.pop()};
+const $=id=>document.getElementById(id);
+function beep(f,d){try{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.value=.2;o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
+
+function setup(){
+  clearInterval(timer);
+  app.innerHTML=`<svg class="head" viewBox="0 0 200 200" aria-hidden="true"><circle cx="38" cy="125" r="16" fill="#f2b98a"/><circle cx="162" cy="125" r="16" fill="#f2b98a"/><circle cx="100" cy="115" r="68" fill="#f7c79b"/><rect x="45" y="38" width="110" height="58" rx="10" fill="#fff" stroke="#ffc233" stroke-width="7"/><text x="100" y="83" text-anchor="middle" font-size="46" font-weight="800" fill="#0d2257">؟</text><circle cx="75" cy="122" r="8" fill="#0d2257"/><circle cx="125" cy="122" r="8" fill="#0d2257"/><path d="M70 148q30 30 60 0" fill="none" stroke="#0d2257" stroke-width="7" stroke-linecap="round"/></svg><h1>على راسك</h1><p>اكتبوا أسامي اللي في القعدة</p>
+  <div class="row"><input id="name" maxlength="20" placeholder="اسم اللاعب" aria-label="اسم اللاعب"><button id="add">ضيف</button></div>
+  <ul>${players.map((p,i)=>`<li><span>${esc(p.n)} (${p.s} نقطة)</span><button class="plain" data-i="${i}" aria-label="امسح">✕</button></li>`).join("")}</ul>
+  <button class="wide" id="go" ${players.length<2?"disabled":""}>يلا نلعب</button>
+  <button class="wide plain" id="zero">صفّر النقط</button>`;
+  const add=()=>{const n=$("name").value.trim();if(!n||players.some(p=>p.n===n))return;players.push({n,s:0});queue=[];save();setup();$("name").focus()};
+  $("add").onclick=add;
+  $("name").onkeydown=e=>{if(e.key==="Enter")add()};
+  app.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{players.splice(+b.dataset.i,1);queue=[];save();setup()});
+  $("go").onclick=()=>{queue=[];turn()};
+  $("zero").onclick=()=>{players.forEach(p=>p.s=0);save();setup()};
+}
+function turn(){
+  if(!queue.length)queue=shuffle(players);
+  cur=queue.pop();
+  app.innerHTML=`<p>الدور على</p><div class="big">${esc(cur.n)}</div>
+  <p>حط الموبايل على جبهتك والشاشة ناحية صحابك، وواحد منهم يدوس على الزرار.</p>
+  <button class="wide" id="start">طلّع الكلمة</button><button class="wide plain" id="back">اللاعبين</button>`;
+  $("start").onclick=start;$("back").onclick=setup;
+}
+function start(){
+  try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}
+  word=draw();left=30;
+  app.innerHTML=`<div class="time" id="t">30</div><div class="card"><div class="big" id="w">${word}</div></div>
+  <button class="wide" id="ok">عرفها ✓</button><button class="wide plain" id="skip">غيّر الكلمة</button>`;
+  $("ok").onclick=()=>end(true);
+  $("skip").onclick=()=>{word=draw();$("w").textContent=word};
+  const stop=Date.now()+30000;
+  timer=setInterval(()=>{
+    const s=Math.max(0,Math.ceil((stop-Date.now())/1000));
+    if(s===left)return;
+    left=s;$("t").textContent=s;
+    if(s<=5&&s>0)beep(880,.1);
+    if(!s)end(false);
+  },200);
+}
+function end(won){
+  clearInterval(timer);
+  if(won){cur.s++;save()}
+  beep(won?1200:200,.5);
+  try{navigator.vibrate(won?80:400)}catch(e){}
+  app.innerHTML=`<h1>${won?"برافو!":"الوقت خلص"}</h1><p>الكلمة كانت</p><div class="card"><div class="big">${word}</div></div>
+  <ul>${[...players].sort((a,b)=>b.s-a.s).map(p=>`<li><span>${esc(p.n)}</span><b>${p.s}</b></li>`).join("")}</ul>
+  <button class="wide" id="next">اللي بعده</button><button class="wide plain" id="back">اللاعبين</button>`;
+  $("next").onclick=turn;$("back").onclick=setup;
+}
+setup();
+</script>
+</body>
+</html>
